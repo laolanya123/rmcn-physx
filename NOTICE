@@ -1,0 +1,9 @@
+失控进化 PhysX
+
+作者：老懒鸭（laolanya）
+成品使用与交流：Telegram @qihuaicj
+
+使用、修改或二次发布本项目时，请保留作者署名及 MIT License。
+
+本项目针对特定 Unity 2022.3 / PhysX 4.1.2 的 libunity.so 布局。
+项目不包含游戏文件、PhysX SDK 二进制文件、内存驱动或 ImGui 本体。
