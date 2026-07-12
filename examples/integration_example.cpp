@@ -3,7 +3,7 @@
 // libunity load-bias resolver, camera matrix and ImGui frame data.
 
 #include "rmcn_physx/unity_physx_bridge.h"
-#include "imgui_model_renderer.h"
+#include "rmcn_physx/imgui_model_renderer.h"
 
 #include <cstddef>
 #include <cstdint>

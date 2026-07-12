@@ -1,7 +1,7 @@
 // 失控进化 PhysX ImGui model renderer
 // Author: 老懒鸭 (laolanya)
 
-#include "imgui_model_renderer.h"
+#include "rmcn_physx/imgui_model_renderer.h"
 
 #include <imgui.h>
 

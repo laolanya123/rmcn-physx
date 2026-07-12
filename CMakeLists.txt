@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(rmcn_physx VERSION 1.0.0 LANGUAGES CXX)
+project(rmcn_physx VERSION 1.1.0 LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 
@@ -21,27 +21,29 @@ target_compile_features(rmcn_physx PUBLIC cxx_std_17)
 target_link_libraries(rmcn_physx PUBLIC Threads::Threads)
 
 option(
-    RMCN_PHYSX_BUILD_IMGUI_RENDERER
-    "Build the optional ImGui crosshair model renderer"
-    OFF
+    RMCN_PHYSX_BUILD_FULL
+    "Build the ready-to-link PhysX + ImGui bundled static library"
+    ON
 )
 
-if(RMCN_PHYSX_BUILD_IMGUI_RENDERER)
-    if(NOT DEFINED IMGUI_INCLUDE_DIR)
-        message(FATAL_ERROR
-            "Set IMGUI_INCLUDE_DIR to the directory containing imgui.h")
-    endif()
-
-    add_library(rmcn_physx_imgui STATIC
+if(RMCN_PHYSX_BUILD_FULL)
+    add_library(rmcn_physx_full STATIC
+        src/libunity_resolver.cpp
+        src/unity_physx_bridge.cpp
         examples/imgui_model_renderer.cpp
         examples/imgui_physx_panel.cpp
+        third_party/imgui/imgui.cpp
+        third_party/imgui/imgui_draw.cpp
+        third_party/imgui/imgui_tables.cpp
+        third_party/imgui/imgui_widgets.cpp
     )
-    add_library(rmcn::physx_imgui ALIAS rmcn_physx_imgui)
-    target_include_directories(rmcn_physx_imgui
+    add_library(rmcn::physx_full ALIAS rmcn_physx_full)
+    target_include_directories(rmcn_physx_full
         PUBLIC
-            ${CMAKE_CURRENT_SOURCE_DIR}/examples
-            ${IMGUI_INCLUDE_DIR}
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui>
+            $<INSTALL_INTERFACE:include>
     )
-    target_compile_features(rmcn_physx_imgui PUBLIC cxx_std_17)
-    target_link_libraries(rmcn_physx_imgui PUBLIC rmcn::physx)
+    target_compile_features(rmcn_physx_full PUBLIC cxx_std_17)
+    target_link_libraries(rmcn_physx_full PUBLIC Threads::Threads)
 endif()

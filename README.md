@@ -54,11 +54,14 @@ Shape Geometry            +0x98
 ```text
 include/rmcn_physx/unity_physx_bridge.h  公共 API
 include/rmcn_physx/libunity_resolver.h   libunity 基址验证 API
+include/rmcn_physx/full.h                完整静态库统一入口
+include/rmcn_physx/imgui_*.h             ImGui 绘制与控制面板 API
 src/unity_physx_bridge.cpp              完整桥接、解析、BVH 与日志实现
 src/libunity_resolver.cpp               NpPhysics 基址候选验证
-examples/imgui_model_renderer.*         准心命中模型的 ImGui 线框绘制
-examples/imgui_physx_panel.*             可选 ImGui PhysX 控制面板
+examples/imgui_model_renderer.cpp       准心命中模型的 ImGui 线框绘制
+examples/imgui_physx_panel.cpp           可选 ImGui PhysX 控制面板
 examples/integration_example.cpp        最小接入流程
+third_party/imgui/                      ImGui 核心及 Android 图形后端源码
 Android.mk / Application.mk             ndk-build 配置
 CMakeLists.txt                          CMake 静态库配置
 docs/images/                            实机效果图
@@ -131,6 +134,26 @@ if (unity_physx::QueryHitModel(rayOrigin, rayTarget, hit))
 完整 ImGui 绘制接法见
 [`examples/imgui_model_renderer.cpp`](examples/imgui_model_renderer.cpp)。
 
+## 预编译静态库
+
+在 [v1.1.0 Release](https://github.com/laolanya123/rmcn-physx/releases/tag/v1.1.0)
+中提供 Android `arm64-v8a` 成品：
+
+- `librmcn_physx.a`：纯核心桥接库，适合已有 ImGui 的宿主。
+- `librmcn_physx_full.a`：桥接、准心绘制、控制面板和 Dear ImGui 核心的
+  完整静态库。
+- `rmcn-physx-v1.1.0-android-arm64-v8a.zip`：上述静态库、全部公共头文件、
+  ImGui 头文件、许可证和接入说明。
+
+完整库统一包含：
+
+```cpp
+#include "rmcn_physx/full.h"
+```
+
+静态库已经可以直接链接和调用；宿主仍需提供目标进程内存读取回调、
+`libunity.so` load bias、相机矩阵以及自己的 Android 图形后端。
+
 ## 编译
 
 ### CMake
@@ -140,12 +163,11 @@ cmake -S . -B build
 cmake --build build --config Release
 ```
 
-可选 ImGui 绘制模块：
+默认同时构建核心库和包含 ImGui 的完整库。只构建核心库：
 
 ```bash
 cmake -S . -B build \
-  -DRMCN_PHYSX_BUILD_IMGUI_RENDERER=ON \
-  -DIMGUI_INCLUDE_DIR=/path/to/imgui
+  -DRMCN_PHYSX_BUILD_FULL=OFF
 ```
 
 ### Android ndk-build
@@ -159,16 +181,28 @@ ndk-build \
   NDK_APPLICATION_MK=Application.mk
 ```
 
+生成：
+
+```text
+obj/local/arm64-v8a/librmcn_physx.a
+obj/local/arm64-v8a/librmcn_physx_full.a
+```
+
 ## 依赖
 
-核心库只使用 C++17 标准库和线程库。项目不包含：
+仓库已经包含唯一的可分发第三方源码依赖：
+
+- Dear ImGui `v1.92.8`：`third_party/imgui`
+
+核心库只使用 C++17 标准库和线程库。以下内容由宿主或工具链提供，不应
+作为项目依赖二进制上传：
 
 - 游戏本体或任何游戏资源
 - NVIDIA PhysX SDK 二进制文件
 - 进程内存读取驱动
-- ImGui 本体
+- Android NDK 的 `libc++_static`
 
-ImGui 仅用于可选效果绘制示例。
+完整依赖许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 诊断
 

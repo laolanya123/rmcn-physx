@@ -3,6 +3,7 @@
 .idea/
 .cache/
 build/
+dist/
 out/
 obj/
 libs/

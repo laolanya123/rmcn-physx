@@ -1,7 +1,7 @@
 // Optional ImGui control panel for 失控进化 PhysX.
 // Author: 老懒鸭 (laolanya)
 
-#include "imgui_physx_panel.h"
+#include "rmcn_physx/imgui_physx_panel.h"
 
 #include "rmcn_physx/unity_physx_bridge.h"
 
