@@ -41,8 +41,8 @@ void InitializePhysXBridge()
     unity_physx::SetLogPath("/sdcard/physx_bridge.log");
     unity_physx::SetMemoryReader(&PhysXMemoryReader);
     unity_physx::SetLibUnity(host::ResolveLibUnityLoadBias());
-    unity_physx::SetEnabled(true);
     unity_physx::Init();
+    unity_physx::SetEnabled(true);
 }
 
 void DrawPhysXFrame(ImDrawList* backgroundDrawList)

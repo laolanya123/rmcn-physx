@@ -144,7 +144,6 @@ struct BuildCounters
 std::atomic<MemoryReadFn> g_reader{nullptr};
 std::atomic<std::uintptr_t> g_libUnity{0};
 std::atomic<bool> g_enabled{false};
-std::atomic<bool> g_includeDynamic{false};
 std::atomic<bool> g_focusValid{false};
 std::atomic<float> g_focusX{0.0f};
 std::atomic<float> g_focusY{0.0f};
@@ -2194,17 +2193,6 @@ void SetEnabled(bool enabled)
     }
     else if (!previous && enabled)
     {
-        ForceRebuild();
-    }
-}
-
-void SetIncludeDynamic(bool enabled)
-{
-    const bool previous =
-        g_includeDynamic.exchange(enabled, std::memory_order_acq_rel);
-    if (previous != enabled)
-    {
-        WriteLog("include_dynamic=%d", enabled ? 1 : 0);
         ForceRebuild();
     }
 }

@@ -3,6 +3,9 @@
 面向《失控进化》当前 Unity 2022.3 / PhysX 4.1.2 构建的原生
 PhysX 场景读取、射线检测和碰撞模型线框绘制实现。
 
+本项目通过目标 `libunity.so` 的原生内存布局工作，不是 NVIDIA PhysX
+SDK 或 Unity 的官方接口。仅应在你拥有分析和测试授权的程序中使用。
+
 - 作者：**老懒鸭（laolanya）**
 - 使用或二次发布时，请保留作者署名和 MIT License
 - 成品使用与交流：**Telegram [@qihuaicj](https://t.me/qihuaicj)**
@@ -81,8 +84,8 @@ void Initialize(std::uintptr_t libUnityLoadBias)
     unity_physx::SetLogPath("/sdcard/physx_bridge.log");
     unity_physx::SetMemoryReader(&ReadRemote);
     unity_physx::SetLibUnity(libUnityLoadBias);
-    unity_physx::SetEnabled(true);
     unity_physx::Init();
+    unity_physx::SetEnabled(true);
 }
 ```
 

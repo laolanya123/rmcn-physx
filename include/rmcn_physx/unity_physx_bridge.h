@@ -79,7 +79,6 @@ struct Stats
 void SetMemoryReader(MemoryReadFn reader);
 void SetLibUnity(std::uintptr_t loadBias);
 void SetEnabled(bool enabled);
-void SetIncludeDynamic(bool enabled);
 void SetCameraFocus(const Vec3& position, float buildRadiusMeters);
 void SetLogPath(const char* path);
 void LogModuleResolution(
